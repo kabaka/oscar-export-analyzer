@@ -219,6 +219,8 @@ function ApneaClusterAnalysis({ clusters, params, onParamChange, details }) {
                         title: 'Pressure',
                         overlaying: 'y',
                         side: 'right',
+                        // plotly.js 4 defaults overlaid axes to tickmode 'sync'; keep independent round ticks.
+                        tickmode: 'auto',
                       },
                     }
                   : {}),

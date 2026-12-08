@@ -276,6 +276,8 @@ function NightDetailView({ night, getNightDetail, onClose, className = '' }) {
                 overlaying: 'y',
                 side: 'right',
                 color: secondaryAxisColor,
+                // plotly.js 4 defaults overlaid axes to tickmode 'sync'; keep independent round ticks.
+                tickmode: 'auto',
               },
             }}
             style={{ width: '100%', height: '360px' }}
