@@ -5,6 +5,7 @@ import { applyChartTheme } from '../../utils/chartTheme';
 import {
   getResponsiveChartLayout,
   getResponsiveChartConfig,
+  LOCAL_ONLY_PLOT_CONFIG,
 } from '../../utils/chartConfig';
 
 // Lazy-load the heavy Plotly bundle so it is excluded from the initial/critical
@@ -90,10 +91,12 @@ export default function ThemedPlot({
   const themedLayout = applyChartTheme(isDark, layout);
   const responsiveLayout = getResponsiveChartLayout(themedLayout);
 
-  // Merge user config with responsive defaults
+  // Merge user config with responsive defaults. The local-only keys go last so
+  // no caller can re-enable Plotly's send-to-cloud button.
   const responsiveConfig = {
     ...getResponsiveChartConfig(),
     ...config,
+    ...LOCAL_ONLY_PLOT_CONFIG,
   };
 
   return (

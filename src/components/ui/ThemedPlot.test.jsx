@@ -27,4 +27,22 @@ describe('ThemedPlot', () => {
     const layout = Plot.mock.calls[0][0].layout;
     expect(layout.paper_bgcolor).toBe('#121821');
   });
+
+  it('never enables the send-to-cloud button, even if a caller asks for it', () => {
+    vi.spyOn(darkHook, 'useEffectiveDarkMode').mockReturnValue(false);
+    render(
+      <ThemedPlot
+        data={[]}
+        config={{
+          showSendToCloud: true,
+          plotlyServerURL: 'https://example.invalid',
+          displaylogo: false,
+        }}
+      />,
+    );
+    const config = Plot.mock.calls[0][0].config;
+    expect(config.showSendToCloud).toBe(false);
+    expect(config.plotlyServerURL).toBe('');
+    expect(config.displaylogo).toBe(false);
+  });
 });
