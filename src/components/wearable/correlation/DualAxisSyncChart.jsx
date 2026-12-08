@@ -209,6 +209,8 @@ function DualAxisSyncChart({
         side: 'right',
         overlaying: 'y',
         anchor: 'x',
+        // plotly.js 4 defaults overlaid axes to tickmode 'sync'; keep independent round ticks.
+        tickmode: 'auto',
         color: COLORS.threshold,
         range: [0, 30],
         showgrid: false,
@@ -230,6 +232,7 @@ function DualAxisSyncChart({
         side: 'right',
         overlaying: 'y',
         anchor: 'free',
+        tickmode: 'auto',
         position: 0.99,
         color: secondaryAxisColor,
         range: [70, 100],

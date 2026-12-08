@@ -36,13 +36,14 @@ describe('ThemedPlot', () => {
         config={{
           showSendToCloud: true,
           plotlyServerURL: 'https://example.invalid',
-          displaylogo: false,
+          scrollZoom: true,
         }}
       />,
     );
     const config = Plot.mock.calls[0][0].config;
     expect(config.showSendToCloud).toBe(false);
     expect(config.plotlyServerURL).toBe('');
-    expect(config.displaylogo).toBe(false);
+    // A caller key that is not a responsive default must survive the merge.
+    expect(config.scrollZoom).toBe(true);
   });
 });
