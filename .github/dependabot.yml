@@ -45,8 +45,8 @@ updates:
       time: '13:00'
       timezone: Etc/UTC
     cooldown:
+      # semver-*-days are not supported for github-actions; default-days only.
       default-days: 7
-      semver-major-days: 14
     commit-message:
       prefix: ci
     groups:
