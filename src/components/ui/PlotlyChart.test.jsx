@@ -15,8 +15,9 @@ import { describe, it, expect, vi } from 'vitest';
 // Avoid the global setupTests mock for PlotlyChart so we can read the real
 // REGISTERED_TRACE_TYPES export, while still stubbing the heavy Plotly internals.
 vi.unmock('./PlotlyChart');
+const { setPlotConfig } = vi.hoisted(() => ({ setPlotConfig: vi.fn() }));
 vi.mock('plotly.js/lib/core', () => ({
-  default: { register: vi.fn() },
+  default: { register: vi.fn(), setPlotConfig },
 }));
 vi.mock('react-plotly.js/factory', () => ({
   default: () => () => null,
@@ -43,6 +44,14 @@ function collectJsx(dir, acc = []) {
   }
   return acc;
 }
+
+describe('PlotlyChart local-first config', () => {
+  it('globally disables the send-to-cloud mode bar button', () => {
+    expect(setPlotConfig).toHaveBeenCalledWith(
+      expect.objectContaining({ showSendToCloud: false, plotlyServerURL: '' }),
+    );
+  });
+});
 
 describe('PlotlyChart partial build registration', () => {
   it('registers a non-empty, de-duplicated set of trace modules', () => {

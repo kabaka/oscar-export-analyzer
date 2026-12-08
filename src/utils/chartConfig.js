@@ -104,6 +104,21 @@ export function getResponsiveChartLayout(baseLayout = {}) {
 }
 
 /**
+ * Plotly config keys that keep every chart strictly local-first.
+ *
+ * plotly.js v4 enables a "Share chart" (sendChartToCloud) mode bar button by
+ * default that posts the chart's data to an external server
+ * (`plotlyServerURL`, default cloud.plotly.com). Chart data here is derived
+ * from health exports and must never leave the browser, so these keys are
+ * applied globally (Plotly.setPlotConfig in PlotlyChart.jsx) and merged LAST
+ * into every ThemedPlot config so no per-chart config can re-enable them.
+ */
+export const LOCAL_ONLY_PLOT_CONFIG = Object.freeze({
+  showSendToCloud: false,
+  plotlyServerURL: '',
+});
+
+/**
  * Responsive Plotly config object.
  * Disables logo, adjusts interaction modes for touch devices.
  *

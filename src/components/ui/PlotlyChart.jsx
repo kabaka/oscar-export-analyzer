@@ -8,6 +8,7 @@ import histogram2d from 'plotly.js/lib/histogram2d';
 import heatmap from 'plotly.js/lib/heatmap';
 import box from 'plotly.js/lib/box';
 import violin from 'plotly.js/lib/violin';
+import { LOCAL_ONLY_PLOT_CONFIG } from '../../utils/chartConfig';
 
 /**
  * Trace modules registered with the partial Plotly build.
@@ -40,6 +41,11 @@ export const REGISTERED_TRACE_TYPES = Object.freeze([
 ]);
 
 Plotly.register([scatter, bar, histogram, histogram2d, heatmap, box, violin]);
+
+// Global default for every chart rendered by this Plotly instance: never offer
+// the send-to-cloud button (on by default since plotly.js v4). ThemedPlot also
+// enforces this per chart; see LOCAL_ONLY_PLOT_CONFIG.
+Plotly.setPlotConfig(LOCAL_ONLY_PLOT_CONFIG);
 
 const PlotlyChart = createPlotlyComponent(Plotly);
 
