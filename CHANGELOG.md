@@ -6,6 +6,16 @@ and this project uses [date-based versioning](https://calver.org/) (YYYY-MM-DD)
 to track releases as they're deployed to production on the main branch. Each date section
 corresponds to changes released on that day.
 
+## 2026-12-08
+
+### Changed
+
+- **Dependency and CI action updates.** Combined the open Dependabot updates (#152–#160) into a single change. Charting: `react-plotly.js` 2.6.0→4.1.0 (two major versions; the `react-plotly.js/factory` default export keeps the same `createPlotlyComponent(Plotly)` signature, so `src/components/ui/PlotlyChart.jsx` needed no changes; verified with `npm run build` and a production-build render of the charts in Chromium). Lint tooling: `globals` 16.4.0→17.15.0 (the `browser`, `node`, `es2021`, `vitest` and `jest` sets used by `eslint.config.js` are unchanged), `eslint-plugin-testing-library` 7.15.4→7.16.3 (pulls `@typescript-eslint/*` 8.53.1→8.75.0 and its `typescript` peer 5.9.3→6.0.3, lint-only), `eslint-plugin-no-unsanitized` 4.1.4→4.1.5. Build tooling: `vite` 7.3.5→7.3.8. GitHub Actions: `actions/checkout` 6→7, `actions/setup-node` 6→7, `actions/upload-pages-artifact` 4→5 (contributor-facing CI/CD workflow bumps).
+
+### Security
+
+- **Patched advisories surfaced during the dependency refresh.** `dompurify` 3.4.11→3.5.1 (high: several sanitizer bypasses in `IN_PLACE`, `SAFE_FOR_TEMPLATES` and custom-element handling), `vite` 7.3.5→7.3.8 (high: dev-server file-serving and cross-origin issues), and `esbuild` 0.27.7→0.28.2 (low: dev-server file read on Windows; brought in-range via `npm update esbuild` because `vite` 7.3.8 accepts `^0.27.0 || ^0.28.0`). `npm audit` total drops from 35 to 30.
+
 ## 2026-07-08
 
 ### Changed
