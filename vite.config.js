@@ -83,12 +83,12 @@ export default defineConfig({
   ],
   resolve: {
     alias: {
-      '@app': path.resolve(__dirname, 'src/app'),
-      '@components': path.resolve(__dirname, 'src/components'),
-      '@features': path.resolve(__dirname, 'src/features'),
-      '@ui': path.resolve(__dirname, 'src/components/ui'),
-      '@context': path.resolve(__dirname, 'src/context'),
-      '@utils': path.resolve(__dirname, 'src/utils'),
+      '@app': path.resolve(import.meta.dirname, 'src/app'),
+      '@components': path.resolve(import.meta.dirname, 'src/components'),
+      '@features': path.resolve(import.meta.dirname, 'src/features'),
+      '@ui': path.resolve(import.meta.dirname, 'src/components/ui'),
+      '@context': path.resolve(import.meta.dirname, 'src/context'),
+      '@utils': path.resolve(import.meta.dirname, 'src/utils'),
     },
   },
   test: {
@@ -97,6 +97,10 @@ export default defineConfig({
     setupFiles: './src/setupTests.js',
     include: ['src/**/*.test.{js,jsx,ts,tsx}', 'styles.*.test.js'],
     testTimeout: 20000,
+    // Vitest 5 changed the default to `clearMocks: true`; keep the Vitest 4
+    // behaviour this suite was written against (mock calls made at module
+    // import time stay visible to the tests).
+    clearMocks: false,
     teardownTimeout: 30000, // Allow 30s for worker cleanup to prevent termination timeouts
     pool: 'forks',
     poolOptions: {
@@ -127,10 +131,10 @@ export default defineConfig({
       },
     },
   },
-  // Treat any Vite/Rollup warnings as errors to enforce clean builds
+  // Treat any Vite/Rolldown warnings as errors to enforce clean builds
   build: {
     chunkSizeWarningLimit: 6000,
-    rollupOptions: {
+    rolldownOptions: {
       onwarn(warning) {
         throw new Error(warning.message || warning);
       },
@@ -139,13 +143,13 @@ export default defineConfig({
         // independently and loads in parallel. ThemedPlot lazily imports
         // PlotlyChart, so this chunk is fetched on demand the first time a chart
         // mounts — it is not part of the initial/critical payload.
-        manualChunks(id) {
-          if (
-            id.includes('node_modules/plotly.js') ||
-            id.includes('node_modules/react-plotly.js')
-          ) {
-            return 'plotly';
-          }
+        codeSplitting: {
+          groups: [
+            {
+              name: 'plotly',
+              test: /node_modules\/(react-)?plotly\.js/,
+            },
+          ],
         },
       },
     },

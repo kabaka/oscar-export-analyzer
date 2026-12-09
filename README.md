@@ -83,7 +83,7 @@ For detailed installation instructions, offline usage, and cross-device workflow
 
 ## Installation
 
-1. Install [Node.js 20](https://nodejs.org/) and npm.
+1. Install [Node.js 22](https://nodejs.org/) (≥ 22.22.2) and npm.
 2. Clone this repository and install dependencies:
    ```bash
    git clone https://github.com/kabaka/oscar-export-analyzer.git

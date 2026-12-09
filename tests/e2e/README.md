@@ -13,7 +13,7 @@ bypasses. This prevents scenarios where tests pass but real users fail.
 
 ### Prerequisites
 
-- Node.js ≥ 20.19.0
+- Node.js ≥ 22.22.2
 - Dependencies installed: `npm ci`
 - Browsers installed: `npx playwright install` (CI uses `--with-deps`)
 

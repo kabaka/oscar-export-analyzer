@@ -468,7 +468,7 @@ function getCorrelationInterpretation(correlation, pValue) {
   const absCorr = Math.abs(correlation);
   const isSignificant = pValue != null && pValue < SIGNIFICANCE_LEVELS.P_05;
 
-  let strength = '';
+  let strength;
   if (absCorr < CORRELATION_THRESHOLDS.WEAK) strength = 'weak';
   else if (absCorr < CORRELATION_THRESHOLDS.MODERATE) strength = 'moderate';
   else if (absCorr < CORRELATION_THRESHOLDS.STRONG) strength = 'strong';

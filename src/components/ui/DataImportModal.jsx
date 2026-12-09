@@ -80,7 +80,7 @@ export default function DataImportModal({
 
   const classifyFile = async (file) => {
     if (/json/i.test(file.type) || /\.json$/i.test(file.name)) return 'session';
-    const text = await new Response(file).text();
+    const text = await file.text();
     const header = text.split(/\r?\n/)[0];
     return /event/i.test(header) ? 'details' : 'summary';
   };

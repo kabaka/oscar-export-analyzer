@@ -10,7 +10,7 @@ OSCAR Export Analyzer is a small open-source **Vite + React SPA** for analyzing 
 
 - **Stack**: Vite + React (JSX), custom hooks, Web Worker for CSV parsing, Plotly charts, IndexedDB persistence, optional local wearable-export ingestion (Google Health, formerly Fitbit) via the File System Access API.
 - **Privacy**: Local-first. All data stays in the browser; no server, no network uploads of health data.
-- **Quality bar**: Node 20, npm. `npm run lint` (ESLint), `npm test -- --run` (Vitest), `npm run build` must all pass. CHANGELOG.md uses Keep-a-Changelog with date-based versioning (main deploys straight to GitHub Pages).
+- **Quality bar**: Node 22, npm. `npm run lint` (ESLint), `npm test -- --run` (Vitest), `npm run build` must all pass. CHANGELOG.md uses Keep-a-Changelog with date-based versioning (main deploys straight to GitHub Pages).
 - **Sensitive data**: OSCAR CSV exports are PHI. Never commit real exports or test data with real patient info; use synthetic data.
 
 ## Your role: orchestrate, don't implement

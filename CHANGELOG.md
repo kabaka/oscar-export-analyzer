@@ -6,6 +6,24 @@ and this project uses [date-based versioning](https://calver.org/) (YYYY-MM-DD)
 to track releases as they're deployed to production on the main branch. Each date section
 corresponds to changes released on that day.
 
+## 2026-12-09
+
+### Changed
+
+- **Node.js 22 is now required** (`engines.node` `^22.22.2 || ^24.15.0 || >=26.0.0`, `.nvmrc` 22.22.2, CI and Pages workflows on Node 22). Vitest 5 requires Node ^22.12 and jsdom 31 requires ^22.22.2 / ^24.15 / >=26.
+- **Build tooling:** `vite` 7.3.8→8.4.2 (Rolldown bundler; `build.rollupOptions`/`manualChunks` migrated to `build.rolldownOptions`/`output.codeSplitting.groups`, same `plotly` chunk; `__dirname` → `import.meta.dirname` in `vite.config.js`), `@vitejs/plugin-react` 5.1.2→6.3.1, `vite-plugin-pwa` 1.3.0→2.0.0.
+- **Test tooling:** `vitest` and `@vitest/coverage-v8` 4.1.12→5.1.2 (`clearMocks: false` set explicitly to keep the previous default), `jsdom` 27.4.0→31.0.1, `@testing-library/react` 16.3.2→16.3.3, `@testing-library/user-event` 14.6.1→14.6.14, `fake-indexeddb` 6.2.5→6.2.9. The test setup now defines storage/browser mocks with `Object.defineProperty`, since some globals are getter-only under the new versions.
+- **Lint and format tooling:** `eslint` 9.38.0→10.16.0, `@eslint/js` 9.39.4→10.0.1, `eslint-config-prettier` 10.1.8→10.2.0, `eslint-plugin-jest-dom` 5.5.0→5.12.0, `eslint-plugin-react-hooks` 7.0.1→7.1.1, `prettier` 3.6.2→3.10.2 (formatting-only changes in a few files). `eslint-plugin-react` 7.37.5 has no ESLint 10 release yet: an npm `overrides` entry accepts ESLint 10 as its peer, and `eslint.config.js` passes the installed React version instead of `'detect'` (which calls an API ESLint 10 removed). Code flagged by ESLint 10's new recommended `no-useless-assignment` rule was simplified, and unsupported `/* eslint-env */` comments were removed.
+- **Runtime libraries:** `react`/`react-dom` 19.2.0→19.3.1, `react-error-boundary` 6.1.2→6.1.7, `papaparse` 5.5.3→5.7.1.
+
+### Fixed
+
+- **Import modal file classification** now reads files with `Blob.text()` instead of `new Response(file).text()`.
+
+### Security
+
+- **`katex` 0.16.47→0.19.1** (GHSA-238p-pmpm-9mq7, fixed in 0.18.2). `rehype-katex` 7.0.1 and `remark-math` 6.0.0 (via `micromark-extension-math` 3.1.0) still declare `katex` ^0.16 in their latest releases, so an npm `overrides` entry (`"katex": "$katex"`) makes them use the patched top-level version. `npm audit` goes from 4 low to 0.
+
 ## 2026-12-08
 
 ### Changed

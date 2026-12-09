@@ -1,5 +1,4 @@
 #!/usr/bin/env node
-/* eslint-env node */
 /* global console */
 /**
  * No-egress guard (ADR-0005 §5 — provable local-first).

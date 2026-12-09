@@ -41,7 +41,7 @@ OSCAR analyzer processes sleep therapy data that belongs to real patients and cl
 
 ### Prerequisites
 
-1. **Node.js 20** – Required for development and testing. Use [nvm](https://github.com/nvm-sh/nvm) to manage multiple versions if needed.
+1. **Node.js 22** (≥ 22.22.2) – Required for development and testing. Use [nvm](https://github.com/nvm-sh/nvm) to manage multiple versions if needed.
 2. **npm** – Installed with Node.js. We use `npm` (not yarn or pnpm) to maintain dependency consistency.
 3. **Git** – For cloning and contributing. A GitHub account is needed to submit pull requests.
 

@@ -3,11 +3,22 @@ import React from 'react';
 import { vi, beforeAll, beforeEach } from 'vitest';
 
 // Mirror helpers are applied after jsdom creates the window
+// Uses defineProperty because some globals (e.g. localStorage under
+// Vitest 5 + jsdom 31) are exposed as getter-only accessors, which plain
+// assignment cannot overwrite.
+const defineGlobal = (target, name, value) => {
+  Object.defineProperty(target, name, {
+    value,
+    writable: true,
+    configurable: true,
+  });
+};
+
 const mirrorToWindow = (name, value) => {
   const scope = globalThis;
-  scope[name] = value;
-  if (scope.window) {
-    scope.window[name] = value;
+  defineGlobal(scope, name, value);
+  if (scope.window && scope.window !== scope) {
+    defineGlobal(scope.window, name, value);
   }
 };
 

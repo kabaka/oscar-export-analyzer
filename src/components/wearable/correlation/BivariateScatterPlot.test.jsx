@@ -88,17 +88,23 @@ describe('BivariateScatterPlot', () => {
   });
 
   it('themes the statistical summary with CSS variables (no hardcoded light hex)', () => {
-    render(<BivariateScatterPlot {...mockProps} />);
+    // jsdom (>= 31) resolves CSS custom properties in computed style. Define a
+    // sentinel value for the theme token so the computed color can only match
+    // if the heading's color is driven by var(--color-text).
+    const sentinelColor = 'rgb(1, 2, 3)';
+    document.documentElement.style.setProperty('--color-text', sentinelColor);
+    try {
+      render(<BivariateScatterPlot {...mockProps} />);
 
-    // Summary box and clinical interpretation box use theme-aware tokens so
-    // they render correctly in dark mode (WCAG AA), not hardcoded light hex.
-    // jsdom does not resolve CSS custom properties, so toHaveStyle on the
-    // var() token reads as an applied (non-empty) style — enough to confirm a
-    // theme token (not a hardcoded hex) drives the color.
-    const heading = screen.getByRole('heading', {
-      name: 'Relationship Analysis',
-    });
-    expect(heading).toHaveStyle({ color: 'var(--color-text)' });
+      // Summary box and clinical interpretation box use theme-aware tokens so
+      // they render correctly in dark mode (WCAG AA), not hardcoded light hex.
+      const heading = screen.getByRole('heading', {
+        name: 'Relationship Analysis',
+      });
+      expect(heading).toHaveStyle({ color: sentinelColor });
+    } finally {
+      document.documentElement.style.removeProperty('--color-text');
+    }
 
     const clinicalHeading = screen.getByRole('heading', {
       name: 'Clinical Interpretation',

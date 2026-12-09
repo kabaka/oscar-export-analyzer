@@ -79,7 +79,7 @@ You understand:
 - **Task decomposition**: Breaking work into clear, delegable units with acceptance criteria
 - **Dependency tracking**: Understanding what blocks what, parallelization opportunities
 - **Quality bar**: Testing requirements, code review standards, documentation, linting
-- **Project specifics**: Node 20, npm, Vitest watch mode, CSS handling for print/menu, Web Worker integration, GitHub Actions CI
+- **Project specifics**: Node 22, npm, Vitest watch mode, CSS handling for print/menu, Web Worker integration, GitHub Actions CI
 
 ## Skills Available
 

@@ -90,9 +90,7 @@ export default defineConfig({
   base: process.env.BASE_URL || '/oscar-export-analyzer/',
   plugins: [
     react(),
-    visualizer({
-      /* existing config */
-    }),
+    visualizer({/* existing config */}),
     VitePWA({
       registerType: 'prompt', // User confirms updates
       includeAssets: ['favicon.ico', 'robots.txt', 'apple-touch-icon.png'],

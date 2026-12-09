@@ -384,11 +384,7 @@ export default function MyChart() {
 
   return (
     <ThemedPlot
-      data={
-        [
-          /* ... */
-        ]
-      }
+      data={[/* ... */]}
       layout={{
         ...chartConfig.layout,
         title: 'My Chart',
