@@ -19,9 +19,8 @@ describe('vite config base path', () => {
   it('uses tightened GitHub Pages runtime caching pattern', async () => {
     delete process.env.BASE_URL;
     vi.resetModules();
-    const { default: config, GH_PAGES_RUNTIME_PATTERN } = await import(
-      '../vite.config.js'
-    );
+    const { default: config, GH_PAGES_RUNTIME_PATTERN } =
+      await import('../vite.config.js');
     const plugins = (config.plugins || []).flat(Infinity);
     const runtimeCachingRule = plugins.reduce((found, plugin) => {
       if (found) return found;

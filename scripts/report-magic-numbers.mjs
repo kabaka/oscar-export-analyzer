@@ -1,5 +1,4 @@
 #!/usr/bin/env node
-/* eslint-env node */
 import { execFile } from 'node:child_process';
 import { promisify } from 'node:util';
 import { mkdir, writeFile } from 'node:fs/promises';
@@ -27,7 +26,7 @@ const eslintExecutable = path.resolve(
 );
 
 async function run() {
-  let stdout = '';
+  let stdout;
   try {
     const result = await execFileAsync(eslintExecutable, eslintArgs, {
       cwd: projectRoot,

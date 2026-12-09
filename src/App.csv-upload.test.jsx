@@ -16,6 +16,9 @@ describe('CSV uploads and cross-component interactions', () => {
         this.workerId = null;
       }
       postMessage({ file, filterEvents, workerId } = {}) {
+        // Ignore non-CSV messages (e.g. analytics worker requests), matching
+        // the global MockWorker in setupTests.js.
+        if (!file) return;
         this.workerId = workerId;
         const rows = filterEvents
           ? [

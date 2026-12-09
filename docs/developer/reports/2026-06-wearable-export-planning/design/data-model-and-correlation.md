@@ -21,7 +21,7 @@ red-team** (`../review/stats-redteam.md`). Each change is keyed to its finding.
 | 6   | **Coverage-gating MNAR selection bias** (MAJOR, stats)                | New §4.6a: report kept-vs-dropped AHI/SpO2/HRV distributions + Mann-Whitney selection test + relaxed-gate sensitivity analysis.                                                                                                                                                                                                                                         |
 | 7   | **Spearman ties + `crossCorrelation`** (MAJOR, stats)                 | §4.2: **permutation p-value** (or Kendall τ-b) when ties are heavy. §4.2 + §4.4: `nightlyLagCorrelation` (date-dense) is the **sole** lag path; `crossCorrelation` marked internal/positional; explicit lag-sign convention + sign test.                                                                                                                                |
 | 8   | **Retire fake stats (+ extend)** (CONFIRMED, stats)                   | §0 + §4.8: retire `grangerCausalityTest`, `buildLinearRegression`/`predict()`, `imputeMissingValues`/`regressionImputation`, **and `computeOscarFitbitCorrelations`** (divergent second path — consumers listed). `partialCorrelation` marked **limited-use** (no valid p-value; wrong df).                                                                             |
-| 9   | **Plausibility canary reframe** (MINOR, stats)                        | §4.7: canary reframed as a **one-sided gross wrong-sign tripwire only** (not a correctness/alignment control); EPAP↔minSpO2 excluded from the wrong-sign rule; separate **attenuation/coverage warning** added.                                                                                                                                                        |
+| 9   | **Plausibility canary reframe** (MINOR, stats)                        | §4.7: canary reframed as a **one-sided gross wrong-sign tripwire only** (not a correctness/alignment control); EPAP↔minSpO2 excluded from the wrong-sign rule; separate **attenuation/coverage warning** added.                                                                                                                                                         |
 | 10  | **Effect-size bands provenance** (MINOR, stats)                       | §4.1 bands now tagged **[lit]** (literature-grounded) vs **[heur]** (heuristic/clinical-judgment); bands for pairs 5/8/10/12 softened.                                                                                                                                                                                                                                  |
 
 > **Provenance note:** the empirical review validated these against the real export but reproduced
@@ -102,17 +102,17 @@ Priority: **M** = v1 MUST-HAVE (catalog §5), **N** = nice-to-have (later).
 
 ### 1.0 Identity / keying block (M)
 
-| Field                   | Type                                                         | Units             | Source (catalog §2)                                                           | Computation                                                                                                                                                                              |
+| Field | Type | Units | Source (catalog §2) | Computation |
 | ----------------------- | ------------------------------------------------------------ | ----------------- | ----------------------------------------------------------------------------- | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | -------------------------------------------------------------- | --- | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| `nightKey`              | string                                                       | `YYYY-MM-DD`      | `sleep-*.json.dateOfSleep`                                                    | Primary join label = morning-of date. The single canonical key.                                                                                                                          |
-| `logId`                 | number                                                       | —                 | `sleep-*.json.logId`                                                          | Joins to `Sleep Score/sleep_score.csv.sleep_log_entry_id`.                                                                                                                               |
-| `sleepType`             | `'stages'                                                    | 'classic'`        | —                                                                             | `sleep-*.json.type`                                                                                                                                                                      | Drives which stage fields are populated (catalog §3b.5, §4.9). |
-| `isMainSleep`           | boolean                                                      | —                 | `sleep-*.json.mainSleep`                                                      | Only `true` rows become a `WearableNight`; naps excluded (§3).                                                                                                                           |
-| `window`                | `{startLocal, endLocal, utcOffsetMinutes, startUtc, endUtc}` | ISO / min         | `sleep-*.json.startTime/endTime` + resolver (§3.2)                            | The naive-local sleep window plus the **inferred** offset and derived UTC bounds (§3.2).                                                                                                 |
-| `windowSource`          | `'inferred'                                                  | 'userSleeps-hint' | 'carry-forward'                                                               | 'default-fallback'`                                                                                                                                                                      | —                                                              | —   | Provenance of `utcOffsetMinutes` (§3.2). **`inferred` is the expected primary value**; non-`inferred` values surface alignment risk and feed the attenuation warning (§4.7). |
-| `offsetDisagreementMin` | number\|null                                                 | min               | —                                                                             | `\|inferredOffset − userSleepsHint\|` when both exist; ≥15 ⇒ hint discarded, `coverage.flags += 'offset-disagreement'` (§3.2).                                                           |
-| `sourceFiles`           | string[]                                                     | —                 | —                                                                             | The `sleep-*.json` chunk file(s) this `logId` was read from. Length >1 ⇒ a **boundary duplicate** was collapsed at the logId-dedup step (§3.1); recorded for audit, never double-folded. |
-| `deviceSource`          | string                                                       | —                 | `UserSleeps_*.data_source` / `Physical Activity_GoogleData` `data source` col | Device era (Pixel Watch vs older) — explains sampling-density and feature availability (catalog §0.2, §3.1).                                                                             |
+| `nightKey` | string | `YYYY-MM-DD` | `sleep-*.json.dateOfSleep` | Primary join label = morning-of date. The single canonical key. |
+| `logId` | number | — | `sleep-*.json.logId` | Joins to `Sleep Score/sleep_score.csv.sleep_log_entry_id`. |
+| `sleepType` | `'stages'                                                    | 'classic'` | — | `sleep-*.json.type` | Drives which stage fields are populated (catalog §3b.5, §4.9). |
+| `isMainSleep` | boolean | — | `sleep-*.json.mainSleep` | Only `true` rows become a `WearableNight`; naps excluded (§3). |
+| `window` | `{startLocal, endLocal, utcOffsetMinutes, startUtc, endUtc}` | ISO / min | `sleep-*.json.startTime/endTime` + resolver (§3.2) | The naive-local sleep window plus the **inferred** offset and derived UTC bounds (§3.2). |
+| `windowSource` | `'inferred'                                                  | 'userSleeps-hint' | 'carry-forward'                                                               | 'default-fallback'` | — | — | Provenance of `utcOffsetMinutes` (§3.2). **`inferred` is the expected primary value**; non-`inferred` values surface alignment risk and feed the attenuation warning (§4.7). |
+| `offsetDisagreementMin` | number\|null | min | — | `\|inferredOffset − userSleepsHint\|` when both exist; ≥15 ⇒ hint discarded, `coverage.flags += 'offset-disagreement'` (§3.2). |
+| `sourceFiles` | string[] | — | — | The `sleep-*.json` chunk file(s) this `logId` was read from. Length >1 ⇒ a **boundary duplicate** was collapsed at the logId-dedup step (§3.1); recorded for audit, never double-folded. |
+| `deviceSource` | string | — | `UserSleeps_*.data_source` / `Physical Activity_GoogleData` `data source` col | Device era (Pixel Watch vs older) — explains sampling-density and feature availability (catalog §0.2, §3.1). |
 
 ### 1.1 Sleep architecture (M)
 
@@ -179,19 +179,19 @@ Sleeping HR derived from raw `Global Export Data/heart_rate-*.json` (`MM/DD/YY` 
 
 ### 1.5 Respiratory rate (M)
 
-| Field                                          | Type         | Units       | Source                                                                                                                                                                  |
+| Field | Type | Units | Source |
 | ---------------------------------------------- | ------------ | ----------- | ----------------------------------------------------------------------------------------------------------------------------------------------------------------------- | -------------------- |
-| `rr.nightlyBrpm`                               | number\|null | breaths/min | `Daily Respiratory Rate Summary - *.csv.daily_respiratory_rate`                                                                                                         |
+| `rr.nightlyBrpm` | number\|null | breaths/min | `Daily Respiratory Rate Summary - *.csv.daily_respiratory_rate` |
 | `rr.deepBrpm / lightBrpm / remBrpm / fullBrpm` | number\|null | breaths/min | `Respiratory Rate Summary - *.csv` per-stage. **breaths/min** — never the milli-breaths/min `Physical Activity_GoogleData` variant (catalog §4.8). **N** for per-stage. |
-| `rr.signalToNoise`                             | number\|null | —           | `Respiratory Rate Summary.*_signal_to_noise`                                                                                                                            | Quality gate. **N**. |
+| `rr.signalToNoise` | number\|null | — | `Respiratory Rate Summary.*_signal_to_noise` | Quality gate. **N**. |
 
 ### 1.6 Readiness (M, daily)
 
-| Field                                       | Type         | Units | Source (`Daily Readiness Score - *.csv`)                        |
+| Field | Type | Units | Source (`Daily Readiness Score - *.csv`) |
 | ------------------------------------------- | ------------ | ----- | --------------------------------------------------------------- | --- | ----------------- |
-| `readiness.score`                           | number\|null | 0–100 | `readiness_score_value`                                         |
-| `readiness.state`                           | `'LOW'       | 'MED' | 'HIGH'`                                                         | —   | `readiness_state` |
-| `readiness.activitySub / sleepSub / hrvSub` | number\|null | —     | `activity_subcomponent / sleep_subcomponent / hrv_subcomponent` |
+| `readiness.score` | number\|null | 0–100 | `readiness_score_value` |
+| `readiness.state` | `'LOW'       | 'MED' | 'HIGH'` | — | `readiness_state` |
+| `readiness.activitySub / sleepSub / hrvSub` | number\|null | — | `activity_subcomponent / sleep_subcomponent / hrv_subcomponent` |
 
 > Readiness is a _prior-day-into-morning_ composite. Key it to the **same `nightKey`** (its `date`
 > field is the morning date) — it is the morning readiness reflecting that night.
@@ -214,13 +214,13 @@ Sleeping HR derived from raw `Global Export Data/heart_rate-*.json` (`MM/DD/YY` 
 Source: `Snore and Noise Detect/Snore Details - *.csv` (per-30-s, ISO no-Z local), restricted to
 window.
 
-| Field                    | Type         | Units | Computation (§2.6)                          |
+| Field | Type | Units | Computation (§2.6) |
 | ------------------------ | ------------ | ----- | ------------------------------------------- | ------ |
-| `snore.snoreMinutes`     | number\|null | min   | (# 30-s epochs with `snore_label==1`) × 0.5 |
-| `snore.snorePctOfSleep`  | number\|null | %     | `snoreMinutes / asleepMin × 100`            |
-| `snore.meanDba`          | number\|null | dBA   | mean `mean_dba` over window epochs          |
-| `snore.maxDba`           | number\|null | dBA   | max `max_dba`                               |
-| `snore.totalSnoreEvents` | number\|null | count | Σ `snoring_events_number`                   | **N**. |
+| `snore.snoreMinutes` | number\|null | min | (# 30-s epochs with `snore_label==1`) × 0.5 |
+| `snore.snorePctOfSleep` | number\|null | % | `snoreMinutes / asleepMin × 100` |
+| `snore.meanDba` | number\|null | dBA | mean `mean_dba` over window epochs |
+| `snore.maxDba` | number\|null | dBA | max `max_dba` |
+| `snore.totalSnoreEvents` | number\|null | count | Σ `snoring_events_number` | **N**. |
 
 ### 1.9 Activity (prior-day) (M, daily totals)
 
@@ -624,15 +624,15 @@ _one-sided wrong-sign tripwire_ (§4.7), never a "this is real" claim.
 | #   | CPAP (x)    | Wearable (y)          | Expected sign                    | Plausible \|ρ\| | Tag    | Clinical rationale                                                                                                                                                                                                                                        |
 | --- | ----------- | --------------------- | -------------------------------- | --------------- | ------ | --------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
 | 1   | AHI         | `spo2.minPct`         | −                                | 0.2–0.5         | [lit]  | More apneas → deeper desaturations.                                                                                                                                                                                                                       |
-| 2   | AHI         | `spo2.pctTimeBelow90` | +                                | 0.2–0.5         | [lit]  | Apnea burden ↔ hypoxic burden.                                                                                                                                                                                                                           |
+| 2   | AHI         | `spo2.pctTimeBelow90` | +                                | 0.2–0.5         | [lit]  | Apnea burden ↔ hypoxic burden.                                                                                                                                                                                                                            |
 | 3   | AHI         | `hrv.rmssdMs`         | −                                | 0.2–0.5         | [lit]  | Apnea ↑ sympathetic tone, ↓ RMSSD.                                                                                                                                                                                                                        |
 | 4   | AHI         | `hr.sleepingAvgBpm`   | +                                | 0.2–0.5         | [lit]  | Apnea arousals raise sleeping HR.                                                                                                                                                                                                                         |
 | 5   | AHI         | `rr.nightlyBrpm`      | **±** (uncertain)                | 0.0–0.3         | [heur] | On _treated_ nights residual AHI is low and RR is dominated by fitness/illness/anxiety; sign may be ~0 or negative. **Excluded from the wrong-sign tripwire.**                                                                                            |
-| 6   | AHI         | `snore.snoreMinutes`  | +                                | 0.2–0.5         | [lit]  | Residual obstruction ↔ snoring.                                                                                                                                                                                                                          |
+| 6   | AHI         | `snore.snoreMinutes`  | +                                | 0.2–0.5         | [lit]  | Residual obstruction ↔ snoring.                                                                                                                                                                                                                           |
 | 7   | AHI         | `sleep.efficiencyPct` | −                                | 0.2–0.4         | [lit]  | Apneas fragment sleep.                                                                                                                                                                                                                                    |
 | 8   | Median EPAP | `spo2.minPct`         | **± (confounded by indication)** | 0.0–0.4         | [heur] | EPAP is _titrated to severity_: higher EPAP often marks **more severe** disease, which can invert the naive "pressure splints airway → better O₂" expectation. A negative ρ here is plausibly **real**. **Excluded from the wrong-sign tripwire** (§4.7). |
-| 9   | Usage hours | `readiness.score`     | +                                | 0.1–0.4         | [heur] | Adherence ↔ next-day readiness.                                                                                                                                                                                                                          |
-| 10  | Usage hours | `hrv.rmssdMs`         | + (weak)                         | 0.0–0.3         | [heur] | Within-subject nightly usage↔next-morning HRV is weak and lag-confounded; expect ~0.                                                                                                                                                                     |
+| 9   | Usage hours | `readiness.score`     | +                                | 0.1–0.4         | [heur] | Adherence ↔ next-day readiness.                                                                                                                                                                                                                           |
+| 10  | Usage hours | `hrv.rmssdMs`         | + (weak)                         | 0.0–0.3         | [heur] | Within-subject nightly usage↔next-morning HRV is weak and lag-confounded; expect ~0.                                                                                                                                                                      |
 | 11  | Leak %      | `sleep.efficiencyPct` | −                                | 0.1–0.3         | [heur] | Leaks disrupt sleep (if leak col present).                                                                                                                                                                                                                |
 | 12  | AHI         | `stress.score`        | + (weak)                         | 0.0–0.3         | [heur] | Fitbit stress score is partly **derived from sleep/HRV** → risk of **circularity** (non-independent constructs); not a clean external correlate.                                                                                                          |
 
@@ -870,13 +870,13 @@ Stored separately from the nightly correlation store (IndexedDB, lazy-loaded by 
 loaded for the whole history at once (catalog §3.2 column (b), §5). All series are pre-clipped to the
 night window and pre-filtered.
 
-| View                  | Shape                                   | Source (post §2 filter)                                                                       | Notes                                                                                                    |
+| View | Shape | Source (post §2 filter) | Notes |
 | --------------------- | --------------------------------------- | --------------------------------------------------------------------------------------------- | -------------------------------------------------------------------------------------------------------- | ---------------------------------- | ---------------------------------------------------------- | ----------------------------------------- | -------- | -------------------------------------------------------------- |
-| **Hypnogram**         | `[{tStartLocal, tEndLocal, stage:'deep' | 'light'                                                                                       | 'rem'                                                                                                    | 'wake'}]`                          | `sleep-*.json.levels.data` (+`shortData` for brief epochs) | For `classic`, stages collapse to `asleep | restless | awake`. The reference timeline for overlaying everything else. |
-| **SpO2 minute**       | `[{tLocal, pct}]`                       | Minute SpO2 in window, **after `===50.0` sentinel drop only** (§2.1)                          | Gaps left as gaps (no interpolation). Real sub-70 nadirs are **retained** and shaded. Shade `<90`/`<88`. |
-| **HRV 5-min**         | `[{tLocal, rmssd, coverage}]`           | HRV `Details` in window                                                                       | Drop low-coverage points or render faded.                                                                |
-| **Snore 30-s**        | `[{tLocal, meanDba, maxDba, snore:0     | 1}]`                                                                                          | `Snore Details` in window                                                                                | Render as a snore-band + dBA line. |
-| **Sleeping-HR 1-min** | `[{tLocal, bpm}]`                       | raw HR window-restricted, **downsampled to 1/min** (mean of sub-minute samples, confidence>0) | Downsample during ingest; never store 2–5s raw.                                                          |
+| **Hypnogram** | `[{tStartLocal, tEndLocal, stage:'deep' | 'light'                                                                                       | 'rem'                                                                                                    | 'wake'}]` | `sleep-*.json.levels.data` (+`shortData` for brief epochs) | For `classic`, stages collapse to `asleep | restless | awake`. The reference timeline for overlaying everything else. |
+| **SpO2 minute** | `[{tLocal, pct}]` | Minute SpO2 in window, **after `===50.0` sentinel drop only** (§2.1) | Gaps left as gaps (no interpolation). Real sub-70 nadirs are **retained** and shaded. Shade `<90`/`<88`. |
+| **HRV 5-min** | `[{tLocal, rmssd, coverage}]` | HRV `Details` in window | Drop low-coverage points or render faded. |
+| **Snore 30-s** | `[{tLocal, meanDba, maxDba, snore:0     | 1}]` | `Snore Details` in window | Render as a snore-band + dBA line. |
+| **Sleeping-HR 1-min** | `[{tLocal, bpm}]` | raw HR window-restricted, **downsampled to 1/min** (mean of sub-minute samples, confidence>0) | Downsample during ingest; never store 2–5s raw. |
 
 Cross-view contract: a single shared **local time axis** = the night window `[startLocal, endLocal]`;
 all series carry `tLocal` (the **inferred** offset already applied, §3.2) so charts overlay without

@@ -1416,13 +1416,14 @@ function App() {
 - ✅ **Firefox** (Desktop) — Partial PWA support (no install UI by default)
 
 **Feature Parity**:
-| Feature | Chrome | Edge | Safari | Firefox |
-|---------|--------|------|--------|---------|
-| Install prompt | ✅ Yes | ✅ Yes | ✅ iOS only | ❌ No UI |
-| Standalone mode | ✅ Yes | ✅ Yes | ✅ Yes | ⚠️ Limited |
-| Offline caching | ✅ Yes | ✅ Yes | ✅ Yes | ✅ Yes |
-| Service worker | ✅ Yes | ✅ Yes | ✅ Yes | ✅ Yes |
-| Background sync | ✅ Yes | ✅ Yes | ❌ No | ❌ No |
+
+| Feature         | Chrome | Edge   | Safari      | Firefox    |
+| --------------- | ------ | ------ | ----------- | ---------- |
+| Install prompt  | ✅ Yes | ✅ Yes | ✅ iOS only | ❌ No UI   |
+| Standalone mode | ✅ Yes | ✅ Yes | ✅ Yes      | ⚠️ Limited |
+| Offline caching | ✅ Yes | ✅ Yes | ✅ Yes      | ✅ Yes     |
+| Service worker  | ✅ Yes | ✅ Yes | ✅ Yes      | ✅ Yes     |
+| Background sync | ✅ Yes | ✅ Yes | ❌ No       | ❌ No      |
 
 **Testing Strategy**:
 

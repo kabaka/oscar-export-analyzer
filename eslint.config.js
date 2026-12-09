@@ -6,6 +6,14 @@ import testingLibraryPlugin from 'eslint-plugin-testing-library';
 import jestDomPlugin from 'eslint-plugin-jest-dom';
 import noUnsanitizedPlugin from 'eslint-plugin-no-unsanitized';
 import eslintConfigPrettier from 'eslint-config-prettier';
+import { createRequire } from 'node:module';
+
+// eslint-plugin-react's `version: 'detect'` calls context.getFilename(), which
+// ESLint 10 removed. Resolve the installed React version here instead, so the
+// plugin sees the same version that 'detect' would have found.
+const reactVersion = createRequire(import.meta.url)(
+  'react/package.json',
+).version;
 
 const testingLibraryReactConfig = testingLibraryPlugin.configs['flat/react'];
 const jestDomRecommendedConfig = jestDomPlugin.configs['flat/recommended'];
@@ -39,7 +47,7 @@ export default [
     },
     settings: {
       react: {
-        version: 'detect',
+        version: reactVersion,
       },
     },
     rules: {

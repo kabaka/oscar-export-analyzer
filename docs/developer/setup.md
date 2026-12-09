@@ -5,7 +5,7 @@ through a fresh setup and highlights tools that keep feedback loops fast.
 
 ### Prerequisites
 
-1. **Node.js 20** – The project targets the current LTS release. Using older versions often leads to cryptic build
+1. **Node.js 22** (≥ 22.22.2) – The project targets this LTS release. Using older versions often leads to cryptic build
    errors or failing tests. You can manage multiple Node versions with [nvm](https://github.com/nvm-sh/nvm).
 2. **npm** – Installed alongside Node. We commit a `package-lock.json` to lock dependency versions, so please use npm
    rather than yarn or pnpm to avoid drift.

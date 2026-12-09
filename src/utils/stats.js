@@ -1267,9 +1267,9 @@ export function mannWhitneyUTest(a, b) {
   // Decide method: exact for small samples, otherwise normal approx
   const n = n1 + n2;
   const EXACT_MAX_N = 28; // keep DP tractable
-  let method = 'normal';
-  let p = NaN;
-  let z = 0;
+  let method;
+  let p;
+  let z;
   if (n <= EXACT_MAX_N) {
     method = 'exact';
     // Build rank-sum distribution via DP over individual items (distinguishable), using scaled integer ranks (x2)
@@ -1390,12 +1390,10 @@ export function loessSmooth(x, y, xs, alpha = 0.3) {
   for (let i = 0; i < xsOut.length; i++) {
     const x0 = xsOut[i];
     // Find window of m nearest neighbors by absolute distance
-    let left = 0;
-    let right = 0;
     // two-pointer expand around insertion point
     let idx = binarySearch(pairs, x0);
-    left = idx - 1;
-    right = idx;
+    let left = idx - 1;
+    let right = idx;
     const neighbors = [];
     while (neighbors.length < m && (left >= 0 || right < pairs.length)) {
       const dl = left >= 0 ? Math.abs(pairs[left][0] - x0) : Infinity;
@@ -1459,11 +1457,9 @@ export function runningQuantileXY(x, y, xs, q = 0.5, k = 25) {
   const nn = Math.max(3, Math.min(k, pts.length));
   for (let i = 0; i < xs.length; i++) {
     const x0 = xs[i];
-    let left = 0,
-      right = 0,
-      idx = binarySearch(pts, x0);
-    left = idx - 1;
-    right = idx;
+    let idx = binarySearch(pts, x0);
+    let left = idx - 1;
+    let right = idx;
     const neighbors = [];
     while (neighbors.length < nn && (left >= 0 || right < pts.length)) {
       const dl = left >= 0 ? Math.abs(pts[left][0] - x0) : Infinity;
@@ -1507,7 +1503,7 @@ export function kmSurvival(durations, z = NORMAL_CONFIDENCE_Z) {
   }
   const times = [];
   const dcount = [];
-  for (let i = 0; i < n; ) {
+  for (let i = 0; i < n;) {
     const t = vals[i];
     let j = i;
     while (j < n && vals[j] === t) j++;
