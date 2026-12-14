@@ -6,6 +6,13 @@ and this project uses [date-based versioning](https://calver.org/) (YYYY-MM-DD)
 to track releases as they're deployed to production on the main branch. Each date section
 corresponds to changes released on that day.
 
+## 2026-12-14
+
+### Changed
+
+- **Test tooling:** `@testing-library/jest-dom` 6.9.1→8.0.0, `jest-axe` 10.0.0→11.0.0 (`axe-core` 4.10.2→4.12.1).
+- **Build tooling:** `rollup-plugin-visualizer` 6.0.5→7.3.0.
+
 ## 2026-12-09
 
 ### Changed
