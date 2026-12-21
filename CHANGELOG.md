@@ -6,6 +6,19 @@ and this project uses [date-based versioning](https://calver.org/) (YYYY-MM-DD)
 to track releases as they're deployed to production on the main branch. Each date section
 corresponds to changes released on that day.
 
+## 2026-12-21
+
+### Changed
+
+- **Runtime libraries:** `papaparse` 5.7.1→5.7.2 (fixes quadratic-time parsing of malformed quotes and duplicate-header renaming).
+- **Build tooling:** `vite` 8.4.2→8.4.3.
+- **Test tooling:** `@playwright/test` 1.65.2→1.66.0, `@testing-library/user-event` 14.6.14→14.6.15, `jsdom` 31.0.1→31.3.0.
+- **Lint and format tooling:** `eslint` 10.16.0→10.17.0, `eslint-plugin-jest-dom` 5.12.0→5.12.1, `prettier` 3.10.2→3.10.3.
+
+### Security
+
+- `semver` 6.3.1→6.3.2 (transitive, dev-only) via lockfile refresh, clearing GHSA-rfgr-cjwv-66j6 from `npm audit`.
+
 ## 2026-12-14
 
 ### Changed
