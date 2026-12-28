@@ -6,6 +6,15 @@ and this project uses [date-based versioning](https://calver.org/) (YYYY-MM-DD)
 to track releases as they're deployed to production on the main branch. Each date section
 corresponds to changes released on that day.
 
+## 2026-12-28
+
+### Changed
+
+- **Runtime libraries:** `dompurify` 3.5.1→3.5.2 (fixes a `SAFE_FOR_TEMPLATES` bypass and `FORCE_BODY` handling).
+- **Build tooling:** `vite` 8.4.3→8.4.5 (`rolldown` 1.4.0→1.5.1).
+- **Test tooling:** `@playwright/test` 1.66.0→1.66.1.
+- **Lint and format tooling:** `eslint-plugin-jest-dom` 5.12.1→5.12.4.
+
 ## 2026-12-21
 
 ### Changed
