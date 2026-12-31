@@ -6,6 +6,12 @@ and this project uses [date-based versioning](https://calver.org/) (YYYY-MM-DD)
 to track releases as they're deployed to production on the main branch. Each date section
 corresponds to changes released on that day.
 
+## 2026-12-31
+
+### Security
+
+- `minimatch` 11.0.11→11.0.31 and `glob` 14.0.8→15.0.20 (transitive, dev-only; `glob` through the existing `workbox-build` override), clearing GHSA-c2rc-mfgr-7g6v, GHSA-ph72-6qx5-m2gq, GHSA-w4g8-mp59-hhc3 and the `minimatch` advisories from `npm audit`.
+
 ## 2026-12-28
 
 ### Changed
